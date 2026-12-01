@@ -1,101 +1,154 @@
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>JamoldinBooks</title>
+<title>Kitoblar | JamoldinBooks</title>
+<link rel="stylesheet" href="style.css">
 
 <style>
-
-body{
-font-family:Arial,sans-serif;
-background:#f4f6f9;
-padding:20px;
+.books-page {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
 }
-
-h1{
-text-align:center;
-color:#0d6efd;
+.books-page h1 {
+    text-align: center;
+    margin-bottom: 10px;
 }
-
-.book{
-background:white;
-padding:15px;
-margin:10px;
-border-radius:10px;
-box-shadow:0 0 10px lightgray;
+.subtitle {
+    text-align: center;
+    color: #a5aec5;
+    margin-bottom: 30px;
 }
-
-button{
-background:#0d6efd;
-color:white;
-border:none;
-padding:10px;
-border-radius:5px;
-cursor:pointer;
-margin:5px;
+#search {
+    display: block;
+    width: 100%;
+    max-width: 550px;
+    margin: 0 auto 30px;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #35415c;
+    background: #111a2e;
+    color: white;
+    font-size: 16px;
 }
-
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+.book-card {
+    background: #111a2e;
+    border: 1px solid #26334e;
+    border-radius: 16px;
+    padding: 24px;
+    transition: 0.3s;
+}
+.book-card:hover {
+    transform: translateY(-5px);
+    border-color: #8065ff;
+}
+.book-icon {
+    font-size: 42px;
+}
+.book-card h3 {
+    color: #f4f5ff;
+    min-height: 50px;
+}
+.book-card p {
+    color: #a5aec5;
+}
+.book-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+.book-actions a {
+    text-decoration: none;
+    background: #8065ff;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+.book-actions a:hover {
+    background: #35c9ff;
+    color: #080d1a;
+}
+.back-link {
+    display: inline-block;
+    margin-top: 35px;
+    color: #35c9ff;
+    text-decoration: none;
+}
 </style>
-
 </head>
-<script>
-function searchBooks() {
-let input = document.getElementById("search").value.toLowerCase();
-let books = document.getElementsByClassName("book");
 
-for (let i = 0; i < books.length; i++) {
-let title = books[i].innerText.toLowerCase();
-
-if (title.includes(input)) {
-books[i].style.display = "";
-} else {
-books[i].style.display = "none";
-}
-}
-}
-</script>
 <body>
 
-<h1>📚 JamoldinBooks Kutubxonasi</h1>
+<main class="books-page">
 
-<div class="book">
+<h1>📚 JamoldinBooks kutubxonasi</h1>
+<p class="subtitle">Sevimli kitoblaringizni toping va mutolaa qiling.</p>
 
-<h3>📖 Matematika</h3>
+<input
+    type="text"
+    id="search"
+    placeholder="🔍 Kitob nomini qidiring..."
+    oninput="searchBooks()"
+>
 
-<a href="books/matematika.pdf" target="_blank">
-<button>O'qish</button>
-</a>
+<div class="books-grid" id="booksGrid">
 
-<a href="books/matematika.pdf" download>
-<button>Yuklab olish</button>
-</a>
+    <div class="book-card">
+        <div class="book-icon">📘</div>
+        <h3>Allan Piz — Tana tili</h3>
+        <p>PDF kitob</p>
+        <div class="book-actions">
+            <a href="Allan%20Piz%20-%20Tana%20tili.pdf" target="_blank">📖 O‘qish</a>
+            <a href="Allan%20Piz%20-%20Tana%20tili.pdf" download>⬇ Yuklab olish</a>
+        </div>
+    </div>
+
+    <div class="book-card">
+        <div class="book-icon">📕</div>
+        <h3>Asrga tatigulik kun</h3>
+        <p>PDF kitob</p>
+        <div class="book-actions">
+            <a href="Asrga%20tatigulik%20kun.PDF" target="_blank">📖 O‘qish</a>
+            <a href="Asrga%20tatigulik%20kun.PDF" download>⬇ Yuklab olish</a>
+        </div>
+    </div>
+
+    <div class="book-card">
+        <div class="book-icon">📗</div>
+        <h3>Kitob</h3>
+        <p>PDF kitob</p>
+        <div class="book-actions">
+            <a href="kitob.pdf" target="_blank">📖 O‘qish</a>
+            <a href="kitob.pdf" download>⬇ Yuklab olish</a>
+        </div>
+    </div>
 
 </div>
 
-<div class="book">
+<a href="index.html" class="back-link">⬅ Bosh sahifaga qaytish</a>
 
-<h3>📖 Kitob</h3>
+</main>
 
-<a href="books/kitob.pdf" target="_blank">
-<button>O'qish</button>
-</a>
+<script>
+function searchBooks() {
+    const input = document.getElementById("search").value.toLowerCase();
+    const books = document.querySelectorAll(".book-card");
 
-<a href="books/kitob.pdf" download>
-<button>Yuklab olish</button>
-</a>
-
-</div>
-
-<br>
-
-<a href="index.html">⬅ Bosh sahifaga qaytish</a>
+    books.forEach(book => {
+        const title = book.innerText.toLowerCase();
+        book.style.display = title.includes(input) ? "" : "none";
+    });
+}
+</script>
 
 </body>
-<h1>📚 JamoldinBooks</h1>
-
-<input type="text" id="search" placeholder="Kitob qidirish..." onkeyup="searchBooks()">
-
-<br><br>
 </html>
