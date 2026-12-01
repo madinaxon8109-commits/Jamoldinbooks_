@@ -1,128 +1,64 @@
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>JamoldinBooks</title>
-
-<style>
-
-body{
-    margin:0;
-    font-family:Arial, sans-serif;
-    background:#f4f6f9;
-}
-
-.navbar{
-    background:#0d6efd;
-    color:white;
-    padding:15px;
-    text-align:center;
-    font-size:24px;
-    font-weight:bold;
-}
-
-.hero{
-    text-align:center;
-    padding:60px 20px;
-}
-
-.hero h1{
-    color:#0d6efd;
-}
-
-.btn{
-    background:#0d6efd;
-    color:white;
-    padding:12px 25px;
-    text-decoration:none;
-    border-radius:5px;
-}
-
-.books{
-    display:flex;
-    justify-content:center;
-    gap:20px;
-    flex-wrap:wrap;
-    margin-top:40px;
-}
-
-.card{
-    background:white;
-    width:250px;
-    padding:20px;
-    border-radius:10px;
-    box-shadow:0 2px 8px rgba(0,0,0,0.1);
-    text-align:center;
-}
-
-</style>
-<head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
     <title>JamoldinBooks</title>
 </head>
 
 <body>
 
-<div class="navbar">
+<header>
+    <h1>📚 JamoldinBooks</h1>
 
-📚 1-son Texnikumi Elektron Kutubxonasi
+    <nav>
+        <a href="index.html">Bosh sahifa</a>
+        <a href="books.html">Kitoblar</a>
+        <a href="audio.html">Audiokitoblar</a>
+        <a href="about.html">Biz haqimizda</a>
+    </nav>
+</header>
 
-<br><br>
+<main>
 
-<a href="index.html" style="color:white;">Bosh sahifa</a>
+    <section class="hero">
+        <h2>Xush kelibsiz!</h2>
+        <p>Elektron kitoblar va audiokitoblar olamiga xush kelibsiz.</p>
+        <br>
+        <a href="books.html" class="btn">Kitoblarni ko‘rish</a>
+    </section>
 
-|
+    <h2>Bizning bo‘limlarimiz</h2>
 
-<a href="books.html" style="color:white;">Kitoblar</a>
+    <div class="books-container">
 
-|
+        <div class="book">
+            <h3>📘 Matematika</h3>
+            <p>Elektron darsliklar</p>
+            <a href="books.html">Ko‘rish →</a>
+        </div>
 
-<a href="audio.html" style="color:white;">Audiokitoblar</a>
+        <div class="book">
+            <h3>📗 Fizika</h3>
+            <p>Elektron darsliklar</p>
+            <a href="books.html">Ko‘rish →</a>
+        </div>
 
-|
+        <div class="book">
+            <h3>💻 Informatika</h3>
+            <p>Elektron darsliklar</p>
+            <a href="books.html">Ko‘rish →</a>
+        </div>
 
-<a href="about.html" style="color:white;">Biz haqimizda</a>
+    </div>
 
-</div>
+</main>
 
-<div class="hero">
-
-<h1>Xush kelibsiz!</h1>
-
-<p>
-Elektron kitoblar va audiokitoblar portali
-</p>
-
-<a href="#" class="btn">
-Kitoblarni ko'rish
-</a>
-
-</div>
-
-<div class="books">
-
-<div class="card">
-<h3>Matematika</h3>
-<p>Elektron darslik</p>
-<button>Yuklash</button>
-</div>
-
-<div class="card">
-<h3>Fizika</h3>
-<p>Elektron darslik</p>
-<button>Yuklash</button>
-</div>
-
-<div class="card">
-<h3>Informatika</h3>
-<p>Elektron darslik</p>
-<button>Yuklash</button>
-</div>
-
-</div>
+<footer>
+    © 2026 JamoldinBooks | Elektron kutubxona
+</footer>
 
 </body>
 </html>
